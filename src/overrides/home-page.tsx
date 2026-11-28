@@ -1,18 +1,10 @@
 import Link from 'next/link'
-import { Clock3 } from 'lucide-react'
 import { NavbarShell } from '@/components/shared/navbar-shell'
 import { Footer } from '@/components/shared/footer'
 import { SITE_CONFIG } from '@/lib/site-config'
 import { fetchTaskPosts } from '@/lib/task-data'
 
 export const HOME_PAGE_OVERRIDE_ENABLED = true
-
-function formatDate(value?: string | null) {
-  if (!value) return 'Recent'
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return 'Recent'
-  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-}
 
 export async function HomePageOverride() {
   const posts = await fetchTaskPosts('sbm', 12, { allowMockFallback: true, fresh: true })
@@ -33,10 +25,6 @@ export async function HomePageOverride() {
               <h1 className="mt-4 text-4xl font-extrabold leading-tight text-[#1f1f1f]">
                 {featured?.title || 'Curated resources that save time and improve discovery'}
               </h1>
-              <div className="mt-3 flex items-center gap-2 text-sm text-[#666]">
-                <Clock3 className="h-4 w-4" />
-                <span>{formatDate(featured?.publishedAt || featured?.createdAt)}</span>
-              </div>
             </div>
             <div className="px-6 py-5">
               <p className="text-base leading-8 text-[#444]">
@@ -75,7 +63,6 @@ export async function HomePageOverride() {
             <Link key={post.id} href={`/sbm/${post.slug}`} className="border border-[#dbdbdb] bg-white p-4 transition hover:-translate-y-0.5">
               <p className="text-xs font-bold uppercase tracking-wide text-[#7f7f7f]">Social Bookmarking</p>
               <h3 className="mt-2 text-lg font-bold leading-snug text-[#252525]">{post.title}</h3>
-              <p className="mt-2 text-sm text-[#666]">{formatDate(post.publishedAt || post.createdAt)}</p>
             </Link>
           ))}
         </section>
